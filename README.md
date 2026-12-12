@@ -820,3 +820,14 @@ Until those artifacts are added, the architecture and inference sections are ver
 
 **PS-LLM — Prompt Studio**  
 *From ideas to execution-ready prompts.*
+
+
+## Model training walkthrough
+
+The notebook-derived, code-focused training guide is available in two formats:
+
+- [Read the PIM training walkthrough](docs/PIM_TRAINING_WALKTHROUGH.md)
+- [Open the KaTeX-rendered training guide](https://prsundaram.github.io/prompt-llm/docs/training.html)
+- [Open the original PIM foundation notebook](notebooks/01_pim_foundation_fixed_v3-2_PIM_v1_3.ipynb)
+
+The HTML guide loads KaTeX explicitly so display equations render on GitHub Pages. The guide also distinguishes the custom PIM v1.0-v1.2 Transformer experiments from the published T5-family PS-LLM v1.4 checkpoint; the supplied notebook does not contain that checkpoint's exact fine-tuning run.
