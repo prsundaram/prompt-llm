@@ -67,7 +67,7 @@ When a value is not supplied, the inference interface sends the literal value au
 
 The current hosted inference path uses the official Gradio JavaScript client. The browser does not load model weights directly.
 
-\`\`\`mermaid
+```mermaid
 flowchart LR
     U[User] --> UI[PS-LLM Prompt Studio]
     UI -->|Requirement and metadata| GC[@gradio/client]
@@ -80,7 +80,7 @@ flowchart LR
     OUT --> JSON[PIM response JSON]
     JSON --> UI
     UI --> HIST[Browser-local history]
-\`\`\`
+```
 
 ### 2.2 Inference sequence
 
@@ -94,7 +94,7 @@ flowchart LR
 8. The Space returns the prompt and PIM metadata as JSON.
 9. The frontend renders the result and saves the session in browser storage.
 
-\`\`\`mermaid
+```mermaid
 sequenceDiagram
     actor User
     participant UI as Prompt Studio
@@ -111,7 +111,7 @@ sequenceDiagram
     Space-->>Client: JSON result
     Client-->>UI: response.data
     UI-->>User: Display generated prompt
-\`\`\`
+```
 
 ---
 
@@ -184,7 +184,7 @@ Architecture values are read from the published model config.json. The parameter
 
 T5 uses an encoder-decoder architecture. The encoder processes the input sequence into contextual representations. The decoder generates the target sequence autoregressively while attending to the encoder representations.
 
-\`\`\`mermaid
+```mermaid
 flowchart TB
     X[Formatted requirement] --> T[Tokenizer]
     T --> IDS[Input token IDs and attention mask]
@@ -195,7 +195,7 @@ flowchart TB
     L --> Y[Generated token sequence]
     Y --> DETOK[Tokenizer decode]
     DETOK --> P[Execution-ready prompt]
-\`\`\`
+```
 
 ---
 
@@ -292,7 +292,7 @@ Here, \(m_{i,t}\) is a mask that excludes padding or otherwise ignored target po
 
 The current inference implementation constructs the model input using four fields:
 
-\`\`\`python
+```python
 def build_model_input(requirement, domain, intent, complexity):
     return (
         f"DOMAIN: {domain or 'auto'}\n"
@@ -300,7 +300,7 @@ def build_model_input(requirement, domain, intent, complexity):
         f"COMPLEXITY: {complexity or 'auto'}\n"
         f"USER REQUIREMENT: {requirement.strip()}"
     )
-\`\`\`
+```
 
 The value auto is used when the corresponding metadata field is empty.
 
@@ -308,14 +308,14 @@ The value auto is used when the corresponding metadata field is empty.
 
 The inference code uses the fast tokenizer and truncates the input to a maximum of 512 tokens:
 
-\`\`\`python
+```python
 encoded = tokenizer(
     model_input,
     return_tensors="pt",
     truncation=True,
     max_length=512
 )
-\`\`\`
+```
 
 The tokenizer configuration identifies the tokenizer class as T5Tokenizer, a vocabulary size of 32,128, and a configured maximum model length of 512.
 
@@ -386,7 +386,7 @@ The no-repeat n-gram constraint prevents an n-gram from appearing more than once
 
 The ZeroGPU Space loads the tokenizer and model from the Hugging Face model repository. The Space places the model on CUDA in half precision.
 
-\`\`\`python
+```python
 import os
 import torch
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
@@ -407,7 +407,7 @@ model = AutoModelForSeq2SeqLM.from_pretrained(
 ).to("cuda")
 
 model.eval()
-\`\`\`
+```
 
 The checkpoint metadata reports float32 weights. The ZeroGPU serving application requests torch.float16 when loading the model for GPU inference.
 
@@ -415,7 +415,7 @@ The checkpoint metadata reports float32 weights. The ZeroGPU serving application
 
 The following is the core generation logic used by the Space:
 
-\`\`\`python
+```python
 @spaces.GPU(duration=90)
 def process(requirement, domain="auto", intent="auto", complexity="auto"):
     if not requirement or len(requirement.strip()) < 3:
@@ -457,13 +457,13 @@ def process(requirement, domain="auto", intent="auto", complexity="auto"):
         raise gr.Error("The model returned an empty result.")
 
     return generated_prompt
-\`\`\`
+```
 
 The deployed implementation wraps the generated text in the PIM response object documented in [Section 11](#11-response-contract).
 
 ### 8.3 Runtime execution path
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     A[Incoming Gradio request] --> B{Requirement length >= 3?}
     B -- No --> E[Return validation error]
@@ -475,7 +475,7 @@ flowchart TD
     H --> I{Output non-empty?}
     I -- No --> J[Return generation error]
     I -- Yes --> K[Return PIM JSON result]
-\`\`\`
+```
 
 ---
 
@@ -497,11 +497,11 @@ Inference Space: [psundara/ps-llm-zerogpu](https://huggingface.co/spaces/psundar
 
 The Space requirements file contains:
 
-\`\`\`text
+```text
 transformers==5.27.0
 safetensors>=0.4.5
 sentencepiece>=0.2.0
-\`\`\`
+```
 
 The Space application also imports torch, gradio and spaces, which are supplied by the Hugging Face Space runtime environment.
 
@@ -509,9 +509,9 @@ The Space application also imports torch, gradio and spaces, which are supplied 
 
 The inference function is decorated with:
 
-\`\`\`python
+```python
 @spaces.GPU(duration=90)
-\`\`\`
+```
 
 ZeroGPU allocates shared GPU capacity dynamically for decorated functions. Availability and account quota are managed by Hugging Face. A request can be rejected when the account does not have enough remaining ZeroGPU quota for the requested execution duration.
 
@@ -521,14 +521,14 @@ The decorator duration is the configured allocation window; it is not a guarante
 
 The Space registers the function under the API name process:
 
-\`\`\`python
+```python
 gr.Button("Generate prompt", variant="primary").click(
     process,
     [requirement, domain, intent, complexity],
     output,
     api_name="process"
 )
-\`\`\`
+```
 
 The browser invokes the named endpoint /process through the Gradio client.
 
@@ -544,7 +544,7 @@ This is the supported browser client flow for the ZeroGPU Space integration and 
 
 ### 10.2 Connect to the Space
 
-\`\`\`javascript
+```javascript
 async function getGradioClient() {
     if (!gradioClientPromise) {
         gradioClientPromise = (async () => {
@@ -563,7 +563,7 @@ async function getGradioClient() {
         throw error;
     }
 }
-\`\`\`
+```
 
 ### 10.3 Invoke model inference
 
@@ -574,7 +574,7 @@ The input order must match the Gradio endpoint declaration:
 3. Intent
 4. Complexity
 
-\`\`\`javascript
+```javascript
 async function create(req) {
     const client = await getGradioClient();
 
@@ -595,7 +595,7 @@ async function create(req) {
 
     return output.result;
 }
-\`\`\`
+```
 
 The actual frontend uses a small DOM helper around document.getElementById; the snippet above is expanded for readability.
 
@@ -607,7 +607,7 @@ The actual frontend uses a small DOM helper around document.getElementById; the 
 
 The Space returns a JSON-compatible object in this shape:
 
-\`\`\`json
+```json
 {
   "success": true,
   "result": {
@@ -629,7 +629,7 @@ The Space returns a JSON-compatible object in this shape:
     }
   }
 }
-\`\`\`
+```
 
 ### 11.2 Response fields
 
@@ -663,14 +663,14 @@ This is an alternative serving path; it is not the current GitHub Pages-to-ZeroG
 
 ### 12.2 Request example
 
-\`\`\`json
+```json
 {
   "requirement": "Build a Spring Boot REST API for customer profile updates",
   "domain": "software_engineering",
   "intent": "code_generation",
   "complexity": "intermediate"
 }
-\`\`\`
+```
 
 ### 12.3 Environment configuration
 
@@ -683,7 +683,7 @@ This is an alternative serving path; it is not the current GitHub Pages-to-ZeroG
 
 ### 12.4 FastAPI loading pattern
 
-\`\`\`python
+```python
 tokenizer = AutoTokenizer.from_pretrained(
     MODEL_ID,
     revision=MODEL_REVISION,
@@ -697,7 +697,7 @@ model = AutoModelForSeq2SeqLM.from_pretrained(
 )
 
 model.eval()
-\`\`\`
+```
 
 Unlike the ZeroGPU Space implementation, this FastAPI code does not explicitly request torch.float16 or move the model to CUDA. Its device placement therefore depends on the runtime and any additional deployment configuration.
 
@@ -713,7 +713,7 @@ The frontend is a static application served from GitHub Pages.
 
 The workflow file is .github/workflows/deploy.yml.
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     A[Push to main or manual workflow run] --> B[GitHub Actions]
     B --> C[Checkout repository]
@@ -723,16 +723,16 @@ flowchart TD
     F --> G[Upload Pages artifact]
     G --> H[Deploy to GitHub Pages]
     H --> I[Public Prompt Studio]
-\`\`\`
+```
 
 ### 13.2 Validation
 
 The workflow checks that index.html exists, extracts its inline JavaScript and runs Node.js syntax validation:
 
-\`\`\`bash
+```bash
 test -s index.html
 node --check /tmp/psllm-app.js
-\`\`\`
+```
 
 ### 13.3 Deployment configuration
 
