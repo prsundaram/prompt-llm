@@ -251,17 +251,23 @@ These details are intentionally not inferred from the final model configuration.
 ### 5.4 Fine-tuning objective: mathematical formulation
 
 For a sequence-to-sequence model, the conditional probability of a target sequence $y$ given an input sequence $x$ is factorized autoregressively:
+
 $$
 P_\theta(y \mid x) = \prod_{t=1}^{T} P_\theta(y_t \mid y_{<t}, x)
 $$
+
 A conventional token-level negative log-likelihood objective is:
+
 $$
 \mathcal{L}_{\text{NLL}}(\theta) = -\sum_{t=1}^{T} \log P_\theta(y_t \mid y_{<t}, x)
 $$
+
 For a batch of $N$ examples, a mean token loss can be expressed as:
+
 $$
 \mathcal{L}_{\text{batch}} = -\frac{1}{N} \sum_{i=1}^{N} \sum_{t=1}^{T_i} m_{i,t} \log P_\theta(y_{i,t}\mid y_{i,<t},x_i)
 $$
+
 Here, $m_{i,t}$ is a mask that excludes padding or otherwise ignored target positions.
 
 **Important:** These equations describe the standard conditional-generation objective for encoder-decoder language models. The exact loss implementation, reduction, label masking and optimizer used to produce this particular checkpoint are not available in the recorded training artifacts. They must not be treated as confirmed training settings.
@@ -302,9 +308,11 @@ encoded = tokenizer(
 The tokenizer configuration identifies the tokenizer class as T5Tokenizer, a vocabulary size of 32,128, and a configured maximum model length of 512.
 
 Tokenization maps text into token IDs:
+
 $$
 x=(w_1,w_2,\ldots,w_n) \quad \longrightarrow \quad \operatorname{Tokenizer}(x)=(t_1,t_2,\ldots,t_m)
 $$
+
 The model receives token IDs and an attention mask rather than raw text.
 
 ---
@@ -314,21 +322,27 @@ The model receives token IDs and an attention mask rather than raw text.
 ### 7.1 Autoregressive generation
 
 At each decoding step, the model estimates the next token conditioned on the input and previously generated tokens:
+
 $$
 \hat{y}_t = \arg\max_{v \in V} P_\theta(v \mid x,\hat{y}_{<t})
 $$
+
 The generated prompt is a sequence of decoded tokens:
+
 $$
 \hat{y}=(\hat{y}_1,\hat{y}_2,\ldots,\hat{y}_T)
 $$
+
 ### 7.2 Beam search
 
 The inference implementation uses beam search with a beam width of 4. Beam search keeps multiple candidate sequences during decoding instead of selecting only one greedy token path.
 
 A candidate sequence score is based on cumulative log probability:
+
 $$
 S(y \mid x) = \sum_{t=1}^{T} \log P_\theta(y_t \mid y_{<t},x)
 $$
+
 With beam width $B=4$, the decoder retains up to four candidate paths at each search step, subject to the generation constraints.
 
 ### 7.3 Current generation settings
