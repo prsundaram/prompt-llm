@@ -66,6 +66,33 @@
 .ps-model-stage.is-output svg{stroke:#8ee0d5}
 .ps-model-stage-arrow{display:grid;place-items:center;color:#f29a4f;font-size:15px}
 @media(max-width:520px){.ps-model-engine-flow{grid-template-columns:1fr;gap:4px}.ps-model-stage{min-height:0;display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-rows:auto auto;justify-items:start;text-align:left;padding:8px 10px;column-gap:9px;row-gap:2px}.ps-model-stage svg{grid-row:1 / span 2;align-self:center;width:18px;height:18px}.ps-model-stage strong{font-size:9px}.ps-model-stage em{font-size:7px}.ps-model-stage-arrow{transform:rotate(90deg);height:10px;font-size:12px}}
+
+/* Theme alignment: portfolio navy, cyan and violet */
+.ps-model-node{background:#0d2038;border-color:rgba(101,215,239,.3)}
+.ps-model-node small{color:#65d7ef}
+.ps-model-node strong{color:#edf5ff}
+.ps-model-node em{color:#9db0c8}
+.ps-model-node-icon{stroke:#65d7ef}
+.ps-model-node.is-context{background:rgba(101,215,239,.09);border-color:rgba(101,215,239,.58)}
+.ps-model-node.is-context .ps-model-node-icon{stroke:#65d7ef}
+.ps-model-node.is-context small,.ps-model-node.is-context strong,.ps-model-node.is-context em{color:#edf5ff}
+.ps-model-node.is-context small{color:#65d7ef}
+.ps-model-arrow{color:#65d7ef}
+.ps-model-engine{border-color:rgba(101,215,239,.2);background:rgba(4,17,31,.34)}
+.ps-model-engine small{color:#65d7ef}
+.ps-model-stage{background:#0d2038;border-color:rgba(101,215,239,.27)}
+.ps-model-stage svg{stroke:#65d7ef}
+.ps-model-stage strong{color:#edf5ff}
+.ps-model-stage em{color:#9db0c8}
+.ps-model-stage.is-decoder{background:rgba(155,140,255,.12);border-color:rgba(155,140,255,.58)}
+.ps-model-stage.is-decoder svg{stroke:#b8adff}
+.ps-model-stage.is-decoder strong{color:#eeeaff}
+.ps-model-stage.is-decoder em{color:#c1baf0}
+.ps-model-stage.is-output{background:rgba(101,215,239,.09);border-color:rgba(101,215,239,.52)}
+.ps-model-stage.is-output svg{stroke:#65d7ef}
+.ps-model-stage.is-output strong{color:#edf5ff}
+.ps-model-stage.is-output em{color:#9db0c8}
+.ps-model-stage-arrow{color:#65d7ef}
 </style></head><body><div class="shell">
 <aside class="side" id="sidebar"><div class="brand"><div class="mark">PS<em>·</em></div><div><div class="bname">PS-LLM</div><div class="bsub">PROMPT STUDIO</div></div></div><button class="new" id="new"><b>＋</b> New prompt</button><div class="hist-head">ACTIVITY HISTORY <button id="clear" title="Clear history">···</button></div><div class="history" id="history"><div class="empty">Your prompt activity will appear here.</div></div><div class="user"><div class="avatar">PS</div><div class="u-copy"><strong>Personal workspace</strong><small>Saved in this browser</small></div><i class="dot"></i></div></aside>
 <main class="main"><header class="top"><button class="menu" id="menu">☰</button><div class="crumb">Workspace <b>/ Prompt Studio</b></div><div class="top-right"><span class="engine" id="engine">Demo engine</span><button class="gear" id="settings">⚙</button></div></header>
