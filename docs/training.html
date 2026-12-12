@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How We Built and Trained PIM | PS-LLM</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <style>
+    :root { color-scheme: light; --ink:#252525; --muted:#666; --paper:#fbfaf8; --line:#e8e3dc; --accent:#d66b32; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:980px; margin:0 auto; padding:48px 28px 80px; }
+    header { border-bottom:1px solid var(--line); margin-bottom:32px; padding-bottom:20px; }
+    .eyebrow { color:var(--accent); font-size:12px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { font-size:clamp(30px,5vw,46px); line-height:1.12; letter-spacing:-.035em; margin:12px 0; }
+    #content h2 { margin-top:2.4em; padding-bottom:8px; border-bottom:1px solid var(--line); font-size:25px; letter-spacing:-.02em; }
+    #content h3 { margin-top:1.7em; font-size:19px; }
+    #content p, #content li { color:#373737; }
+    #content a { color:#a64c1e; }
+    #content table { border-collapse:collapse; width:100%; display:block; overflow-x:auto; margin:18px 0 28px; }
+    #content th,#content td { border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top; }
+    #content th { background:#f2eee8; }
+    #content blockquote { margin:20px 0; padding:12px 18px; background:#f4eee7; border-left:3px solid var(--accent); }
+    pre { background:#242629; color:#f4f4f4; padding:18px; border-radius:10px; overflow:auto; line-height:1.55; font-size:13px; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    :not(pre)>code { background:#f0ece6; padding:2px 5px; border-radius:4px; font-size:.9em; }
+    .katex-display { overflow-x:auto; overflow-y:hidden; padding:12px 0; }
+    .loading { color:var(--muted); }
+    @media(max-width:640px) { main { padding:28px 16px 56px; } h1 { font-size:32px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">PS-LLM · Engineering notes</div>
+    <h1>How We Built and Trained PIM</h1>
+    <p>Notebook-derived training walkthrough with executable Python patterns and rendered mathematics.</p>
+  </header>
+  <article id="content"><p class="loading">Loading the training document…</p></article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+<script>
+(async function () {
+  const target = document.getElementById("content");
+  try {
+    const response = await fetch("./PIM_TRAINING_WALKTHROUGH.md");
+    if (!response.ok) throw new Error("Unable to load the Markdown source.");
+    const markdown = await response.text();
+    target.innerHTML = marked.parse(markdown, { gfm: true, breaks: false });
+    renderMathInElement(target, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\\\[", right: "\\\\]", display: true },
+        { left: "\\\\(", right: "\\\\)", display: false },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false,
+      strict: "ignore"
+    });
+  } catch (error) {
+    target.innerHTML = "<p>Could not load the training guide. Open the Markdown source in this folder instead.</p>";
+  }
+})();
+</script>
+</body>
+</html>
