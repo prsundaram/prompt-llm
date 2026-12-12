@@ -38,11 +38,11 @@
   </header>
   <article id="content"><p class="loading">Loading the training document…</p></article>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
 <script>
-(async function () {
+window.addEventListener("DOMContentLoaded", async function () {
   const target = document.getElementById("content");
   try {
     const response = await fetch("./PIM_TRAINING_WALKTHROUGH.md");
@@ -52,8 +52,8 @@
     renderMathInElement(target, {
       delimiters: [
         { left: "$$", right: "$$", display: true },
-        { left: "\\\\[", right: "\\\\]", display: true },
-        { left: "\\\\(", right: "\\\\)", display: false },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "\\(", right: "\\)", display: false },
         { left: "$", right: "$", display: false }
       ],
       throwOnError: false,
@@ -62,7 +62,7 @@
   } catch (error) {
     target.innerHTML = "<p>Could not load the training guide. Open the Markdown source in this folder instead.</p>";
   }
-})();
+});
 </script>
 </body>
 </html>
