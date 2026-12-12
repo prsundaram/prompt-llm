@@ -48,6 +48,11 @@
 @media(max-width:520px){.ps-model-showcase{padding:19px 15px;margin-bottom:23px;border-radius:13px}.ps-model-copy h2{font-size:32px}.ps-model-description{font-size:11px}.ps-model-flow{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr);gap:3px}.ps-model-node{min-height:82px;padding:8px 5px}.ps-model-node strong{font-size:9px}.ps-model-node em{font-size:7px}.ps-model-node small{font-size:7px}.ps-model-arrow{font-size:16px}.ps-model-engine-flow{font-size:8px}.ps-model-engine-flow b{font-size:12px}.ps-model-card{padding:15px 12px 12px}.ps-model-card-head span{font-size:14px}.ps-model-spec-table{font-size:9px}.ps-model-spec-table td{padding:7px 7px}.ps-model-spec-table td:first-child{width:42%}.ps-model-stat strong{font-size:12px}.ps-model-stat small{font-size:6px}.ps-model-links{gap:12px}}
 @media(max-width:360px){.ps-model-node strong{font-size:8px}.ps-model-node em{font-size:6px}.ps-model-spec-table{font-size:8px}}
 
+
+.ps-model-node{align-items:center}
+.ps-model-node-icon{width:22px;height:22px;stroke:#ffb36f;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1px}
+.ps-model-node.is-context .ps-model-node-icon{stroke:#ad6836}
+@media(max-width:520px){.ps-model-node-icon{width:18px;height:18px;stroke-width:1.8}}
 </style></head><body><div class="shell">
 <aside class="side" id="sidebar"><div class="brand"><div class="mark">PS<em>·</em></div><div><div class="bname">PS-LLM</div><div class="bsub">PROMPT STUDIO</div></div></div><button class="new" id="new"><b>＋</b> New prompt</button><div class="hist-head">ACTIVITY HISTORY <button id="clear" title="Clear history">···</button></div><div class="history" id="history"><div class="empty">Your prompt activity will appear here.</div></div><div class="user"><div class="avatar">PS</div><div class="u-copy"><strong>Personal workspace</strong><small>Saved in this browser</small></div><i class="dot"></i></div></aside>
 <main class="main"><header class="top"><button class="menu" id="menu">☰</button><div class="crumb">Workspace <b>/ Prompt Studio</b></div><div class="top-right"><span class="engine" id="engine">Demo engine</span><button class="gear" id="settings">⚙</button></div></header>
@@ -60,12 +65,21 @@
     <p class="ps-model-subtitle">Prompt Intelligence Model · PIM v1.4</p>
     <p class="ps-model-description">A sequence-to-sequence language model for prompt generation and refinement. PS-LLM turns a short natural-language requirement into a more structured, execution-oriented prompt, using optional domain, intent and complexity context.</p>
     <div class="ps-model-flow-title">FROM REQUIREMENT TO REFINED PROMPT</div>
-    <div class="ps-model-flow" role="img" aria-label="Natural-language requirement flows through context conditioning into a structured model input.">
-      <div class="ps-model-node"><small>01 · INPUT</small><strong>Natural-language requirement</strong><em>A short task brief</em></div>
+    <div class="ps-model-flow" role="img" aria-label="A message represents the natural-language requirement, layers represent context conditioning, and a document represents the structured model input.">
+      <div class="ps-model-node">
+        <svg class="ps-model-node-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-9.5A7.5 7.5 0 0 1 10.5 4h2A7.5 7.5 0 0 1 20 11.5Z"/><path d="M8 10h8M8 14h5"/></svg>
+        <small>01 · INPUT</small><strong>Natural-language requirement</strong><em>A short task brief</em>
+      </div>
       <span class="ps-model-arrow" aria-hidden="true">→</span>
-      <div class="ps-model-node is-context"><small>02 · CONTEXT</small><strong>Context conditioning</strong><em>Domain · Intent · Complexity</em></div>
+      <div class="ps-model-node is-context">
+        <svg class="ps-model-node-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+        <small>02 · CONTEXT</small><strong>Context conditioning</strong><em>Domain · Intent · Complexity</em>
+      </div>
       <span class="ps-model-arrow" aria-hidden="true">→</span>
-      <div class="ps-model-node"><small>03 · MODEL INPUT</small><strong>Structured sequence</strong><em>Ready for PS-LLM</em></div>
+      <div class="ps-model-node">
+        <svg class="ps-model-node-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>
+        <small>03 · MODEL INPUT</small><strong>Structured sequence</strong><em>Ready for PS-LLM</em>
+      </div>
     </div>
     <div class="ps-model-engine">
       <small>INFERENCE PIPELINE · HUGGING FACE ZEROGPU</small>
