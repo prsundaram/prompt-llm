@@ -439,31 +439,16 @@ It reports zero authored target prompts, zero gold records and zero training-eli
 
 For an encoder-decoder model, the target sequence is generated autoregressively. The conditional probability is factorized as:
 $$
-P_\theta(y \mid x)
-=
-\prod_{t=1}^{T}
-P_\theta(y_t \mid y_{<t}, x)
+P_\theta(y \mid x) = \prod_{t=1}^{T} P_\theta(y_t \mid y_{<t}, x)
 $$
-
 The corresponding token-level negative log-likelihood is:
 $$
-\mathcal{L}(\theta)
-=
--\sum_{t=1}^{T}
-\log P_\theta(y_t \mid y_{<t}, x)
+\mathcal{L}(\theta) = -\sum_{t=1}^{T} \log P_\theta(y_t \mid y_{<t}, x)
 $$
-
 For a batch with padding positions masked out:
 $$
-\mathcal{L}_{\mathrm{batch}}
-=
--\frac{1}{\sum_{i,t}m_{i,t}}
-\sum_{i=1}^{N}
-\sum_{t=1}^{T_i}
-m_{i,t}
-\log P_\theta(y_{i,t}\mid y_{i,<t},x_i)
+\mathcal{L}_{\mathrm{batch}} = -\frac{1}{\sum_{i,t}m_{i,t}} \sum_{i=1}^{N} \sum_{t=1}^{T_i} m_{i,t} \log P_\theta(y_{i,t}\mid y_{i,<t},x_i)
 $$
-
 Here, $m_{i,t}$ is zero for ignored/padded target positions and one for valid target positions. These equations explain the sequence-generation objective. The notebook's concrete implementation uses PyTorch `CrossEntropyLoss` with `ignore_index=PAD_ID`; v1.1 and v1.2 also configure label smoothing.
 
 ## 9. How to reproduce the notebook experiments
