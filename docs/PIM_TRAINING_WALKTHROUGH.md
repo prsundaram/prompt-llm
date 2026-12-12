@@ -2,7 +2,7 @@
 
 This document is a code-oriented walkthrough of the development and training experiments recorded in the PIM foundation notebook. It follows the notebook's actual sequence and settings. It deliberately distinguishes the experimental custom Transformer checkpoints from the separately published PS-LLM v1.4 model.
 
-> **Important provenance note:** The uploaded notebook documents PIM dataset construction and custom encoder-decoder Transformer experiments through v1.2, followed by a v1.3 gold-prompt authoring queue. The published Hugging Face model repository identifies the released checkpoint as a T5-family \`T5ForConditionalGeneration\` model. The notebook does **not** contain the fine-tuning run, exact dataset snapshot, or training metrics that produced that published checkpoint. Do not treat the custom PIM v1.0-v1.2 settings below as the confirmed training configuration of the released FLAN-T5-family checkpoint.
+> **Important provenance note:** The uploaded notebook documents PIM dataset construction and custom encoder-decoder Transformer experiments through v1.2, followed by a v1.3 gold-prompt authoring queue. The published Hugging Face model repository identifies the released checkpoint as a T5-family `T5ForConditionalGeneration` model. The notebook does **not** contain the fine-tuning run, exact dataset snapshot, or training metrics that produced that published checkpoint. Do not treat the custom PIM v1.0-v1.2 settings below as the confirmed training configuration of the released FLAN-T5-family checkpoint.
 
 ## 1. Development path
 
@@ -21,10 +21,10 @@ This document is a code-oriented walkthrough of the development and training exp
 ### 2.1 Sources and supervision
 
 The v1.0 builder reads:
-- Gold candidate records from \`gold_standard/pim_gold_candidates_v1_2.csv\`.
-- Semantic pilot annotations from \`semantic_annotation_v1_2/pim_semantic_annotations_v1_2.json\`.
+- Gold candidate records from `gold_standard/pim_gold_candidates_v1_2.csv`.
+- Semantic pilot annotations from `semantic_annotation_v1_2/pim_semantic_annotations_v1_2.json`.
 
-For each candidate, it uses an existing annotated \`target_prompt\` when one is available. Otherwise it creates a controlled template target using the domain role, intent guidance and complexity label. The notebook labels these records as weak supervision and explicitly records that gold-standard approval has not been granted.
+For each candidate, it uses an existing annotated `target_prompt` when one is available. Otherwise it creates a controlled template target using the domain role, intent guidance and complexity label. The notebook labels these records as weak supervision and explicitly records that gold-standard approval has not been granted.
 
 ### 2.2 Structured source representation
 
@@ -84,7 +84,7 @@ The full notebook contains the complete domain and intent registries and the com
 
 ### 2.3 Leakage-safe splitting
 
-The v1.0 builder splits by \`lineage_id\`, not by individual rows. This keeps related examples in the same partition. It uses a fixed random seed and an 80/10/10 lineage-group split.
+The v1.0 builder splits by `lineage_id`, not by individual rows. This keeps related examples in the same partition. It uses a fixed random seed and an 80/10/10 lineage-group split.
 
 ~~~python
 RANDOM_SEED = 42
@@ -203,11 +203,11 @@ The v1.1 preparation stage improves the supervision format before training:
 - Versioned train, validation and test exports.
 - Integrity checks for identifiers, empty inputs/targets and lineage leakage.
 
-This preparation cell explicitly records \`model_training_performed: False\`. It is a data-preparation stage, not a model-training run.
+This preparation cell explicitly records `model_training_performed: False`. It is a data-preparation stage, not a model-training run.
 
 ## 5. PIM Transformer v1.1
 
-The v1.1 experiment replaces the simple regular-expression vocabulary with a ByteLevel BPE tokenizer from the Hugging Face \`tokenizers\` library. The tokenizer corpus is assembled from the training split's source inputs and target prompts only.
+The v1.1 experiment replaces the simple regular-expression vocabulary with a ByteLevel BPE tokenizer from the Hugging Face `tokenizers` library. The tokenizer corpus is assembled from the training split's source inputs and target prompts only.
 
 ### 5.1 Recorded configuration
 
@@ -429,9 +429,9 @@ These are notebook-level diagnostics. They should not be interpreted as a comple
 The v1.3 cell creates an authoring queue from 100 existing reviewed candidates. It validates that source task IDs are unique, lineage IDs are present and the source tasks have approved review decisions.
 
 Crucially, the cell initializes:
-- \`target_prompt = ""\`
-- \`gold_status = "draft_not_gold"\`
-- \`training_eligible = False\`
+- `target_prompt = ""`
+- `gold_status = "draft_not_gold"`
+- `training_eligible = False`
 
 It reports zero authored target prompts, zero gold records and zero training-eligible records. The notebook explicitly says that task approval is not target-prompt approval. Therefore, v1.3 is a human-authored gold-target preparation workflow, not evidence that those 100 records trained a model.
 
@@ -467,13 +467,13 @@ m_{i,t}
 \log P_\theta(y_{i,t}\mid y_{i,<t},x_i)
 $$
 
-Here, \(m_{i,t}\) is zero for ignored/padded target positions and one for valid target positions. These equations explain the sequence-generation objective. The notebook's concrete implementation uses PyTorch \`CrossEntropyLoss\` with \`ignore_index=PAD_ID\`; v1.1 and v1.2 also configure label smoothing.
+Here, \(m_{i,t}\) is zero for ignored/padded target positions and one for valid target positions. These equations explain the sequence-generation objective. The notebook's concrete implementation uses PyTorch `CrossEntropyLoss` with `ignore_index=PAD_ID`; v1.1 and v1.2 also configure label smoothing.
 
 ## 9. How to reproduce the notebook experiments
 
 1. Open the supplied foundation notebook in a fresh Google Colab runtime.
 2. Run cells in order. The opening notebook note explains dependencies between the PIM-003 candidate-generation and audit cells.
-3. Ensure the referenced source CSV and JSON artifacts exist under \`/content/pim_dataset\`.
+3. Ensure the referenced source CSV and JSON artifacts exist under `/content/pim_dataset`.
 4. Run the dataset builder and inspect its report and split files.
 5. Run the selected experiment (v1.0, v1.1 or v1.2) against its matching versioned dataset.
 6. Inspect the training history, best checkpoint, generation smoke test and held-out test diagnostics.
@@ -483,7 +483,7 @@ The notebook uses Google Colab-style paths and may require the original generate
 
 ## 10. Relationship to the published PS-LLM v1.4 checkpoint
 
-The released Hugging Face model is identified as a T5-family \`T5ForConditionalGeneration\` checkpoint, with approximately 76.96 million parameters. That architecture is distinct from the custom \`torch.nn.Transformer\` implementations documented in the v1.0-v1.2 experiments.
+The released Hugging Face model is identified as a T5-family `T5ForConditionalGeneration` checkpoint, with approximately 76.96 million parameters. That architecture is distinct from the custom `torch.nn.Transformer` implementations documented in the v1.0-v1.2 experiments.
 
 The notebook supplied for this walkthrough does not include the actual FLAN-T5 fine-tuning script or run record. To make the released checkpoint's training history fully reproducible, the project still needs the exact:
 - Base model identifier and revision used before fine-tuning.
