@@ -460,7 +460,7 @@ For a batch with padding positions masked out:
 $$
 \mathcal{L}_{\mathrm{batch}}
 =
--\frac{1}{N}
+-\frac{1}{\sum_{i,t}m_{i,t}}
 \sum_{i=1}^{N}
 \sum_{t=1}^{T_i}
 m_{i,t}
